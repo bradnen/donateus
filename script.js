@@ -419,13 +419,15 @@ class DonateUs {
 
         const messageElement = document.createElement('div');
         messageElement.className = 'success-message';
-        messageElement.textContent = message;
+        messageElement.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
         
-        document.body.insertBefore(messageElement, document.body.firstChild);
+        document.body.appendChild(messageElement);
         
         setTimeout(() => {
-            messageElement.remove();
-        }, 4000);
+            if (messageElement && messageElement.parentNode) {
+                messageElement.remove();
+            }
+        }, 5000);
     }
 
     updateNavigation() {
