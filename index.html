@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DonateUs - Fund Your Dreams!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>DonateUs</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#goals" class="nav-link">Browse Goals</a>
+                <a href="#leaderboard" class="nav-link">Leaderboard</a>
+                <button class="btn btn-primary" id="createProfileBtn">Create Profile</button>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Fund Your Dreams, <span class="highlight">Change Lives!</span></h1>
+            <p class="hero-subtitle">Just like in your favorite games, but for real! Create goals, get support, and make dreams come true.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" id="createGoalBtn">
+                    <i class="fas fa-plus"></i> Create Your Goal
+                </button>
+                <button class="btn btn-secondary btn-large" id="browseGoalsBtn">
+                    <i class="fas fa-search"></i> Browse Goals
+                </button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalRaised">$12,450</div>
+                <div class="stat-label">Total Raised</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="goalsCompleted">23</div>
+                <div class="stat-label">Goals Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeDonors">156</div>
+                <div class="stat-label">Active Donors</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Donation Feed -->
+    <section class="donation-feed">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-heart pulse"></i>
+                Live Donation Feed
+            </h2>
+            <div class="feed-container" id="donationFeed">
+                <!-- Donations will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section id="goals" class="goals-section">
+        <div class="container">
+            <h2 class="section-title">Active Goals</h2>
+            <div class="goals-grid" id="goalsGrid">
+                <!-- Goals will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i>
+                Top Contributors
+            </h2>
+            <div class="leaderboard" id="leaderboardList">
+                <!-- Leaderboard will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Your Profile</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="avatar">Choose Avatar</label>
+                    <div class="avatar-selection">
+                        <div class="avatar-option" data-avatar="🎮">🎮</div>
+                        <div class="avatar-option" data-avatar="🎨">🎨</div>
+                        <div class="avatar-option" data-avatar="🎓">🎓</div>
+                        <div class="avatar-option" data-avatar="⚽">⚽</div>
+                        <div class="avatar-option" data-avatar="🎵">🎵</div>
+                        <div class="avatar-option" data-avatar="📱">📱</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" name="bio" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Goal Creation Modal -->
+    <div class="modal" id="goalModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Your Goal</h2>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label for="goalTitle">Goal Title</label>
+                    <input type="text" id="goalTitle" name="goalTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalDescription">Description</label>
+                    <textarea id="goalDescription" name="goalDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="targetAmount">Target Amount ($)</label>
+                    <input type="number" id="targetAmount" name="targetAmount" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalCategory">Category</label>
+                    <select id="goalCategory" name="goalCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="education">🎓 Education</option>
+                        <option value="hobby">🎨 Hobby</option>
+                        <option value="technology">💻 Technology</option>
+                        <option value="sports">⚽ Sports</option>
+                        <option value="music">🎵 Music</option>
+                        <option value="gaming">🎮 Gaming</option>
+                        <option value="other">🌟 Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Donation Modal -->
+    <div class="modal" id="donationModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Make a Donation</h2>
+            <div id="donationGoalInfo"></div>
+            <form id="donationForm">
+                <div class="form-group">
+                    <label for="donorName">Your Name</label>
+                    <input type="text" id="donorName" name="donorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="donationAmount">Donation Amount ($)</label>
+                    <input type="number" id="donationAmount" name="donationAmount" min="1" required>
+                </div>
+                <div class="donation-quick-amounts">
+                    <button type="button" class="quick-amount" data-amount="5">$5</button>
+                    <button type="button" class="quick-amount" data-amount="10">$10</button>
+                    <button type="button" class="quick-amount" data-amount="25">$25</button>
+                    <button type="button" class="quick-amount" data-amount="50">$50</button>
+                    <button type="button" class="quick-amount" data-amount="100">$100</button>
+                </div>
+                <div class="form-group">
+                    <label for="donationMessage">Message (Optional)</label>
+                    <textarea id="donationMessage" name="donationMessage" placeholder="Leave an encouraging message..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-heart"></i> Donate Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
